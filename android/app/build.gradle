@@ -1,0 +1,77 @@
+// ✅ App-Level Build Gradle (android/app/build.gradle)
+
+// ✅ Apply required Gradle plugins
+plugins {
+    id("com.android.application")
+    id("kotlin-android")
+    id("com.google.gms.google-services") // ✅ Google Services Plugin for Firebase
+    id("dev.flutter.flutter-gradle-plugin") // ✅ Flutter Gradle Plugin (MUST be last)
+}
+
+android {
+    namespace = "com.example.groupthnk" // ✅ Ensure correct package name
+    compileSdk = 34 // ✅ Ensure SDK version is correct
+
+    ndkVersion = "25.1.8937393" // ✅ Ensure correct NDK version if needed
+
+    defaultConfig {
+        applicationId = "com.example.groupthnk" // ✅ Unique app ID (same as Firebase)
+        minSdk = 24 // ✅ Minimum Android version support
+        targetSdk = 34 // ✅ Targeted Android version
+
+        versionCode = 1
+        versionName = "1.0"
+
+        // ✅ Required for Firebase Cloud Messaging (FCM) Push Notifications
+        multiDexEnabled = true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled true
+    }
+
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = true // ✅ Enables R8 code shrinking, obfuscation, and optimization
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+}
+
+// ✅ Ensuring Flutter source directory is set correctly
+flutter {
+    source = "../.."
+}
+
+dependencies {
+    // ✅ Import Firebase BoM (Bill of Materials) for auto-versioning
+    implementation(platform("com.google.firebase:firebase-bom:33.8.0"))
+
+    // ✅ Firebase Dependencies (Add the ones you need)
+    implementation("com.google.firebase:firebase-analytics") // Firebase Analytics
+    implementation("com.google.firebase:firebase-auth") // Firebase Authentication
+    implementation("com.google.firebase:firebase-firestore") // Firestore Database
+    implementation("com.google.firebase:firebase-storage") // Firebase Storage (Images/Videos)
+    implementation("com.google.firebase:firebase-messaging") // Push Notifications (FCM)
+    implementation("com.google.firebase:firebase-crashlytics") // Crash Reporting
+    //implementation ("com.android.tools:desugar_jdk_libs:2.0.3")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.3")
+    implementation 'com.github.tanersener:ffmpeg-kit:4.5.LTS' // ✅ WORKS
+
+
+
+
+    // ✅ AndroidX & Material Design Dependencies
+    implementation("androidx.core:core-ktx:1.12.0") // Kotlin Extensions
+    implementation("androidx.appcompat:appcompat:1.6.1") // AppCompat
+    implementation("com.google.android.material:material:1.11.0") // Material UI Components
+
+    // ✅ Multidex Support (Required for Firebase if over 64K methods)
+    implementation("androidx.multidex:multidex:2.0.1")
+}

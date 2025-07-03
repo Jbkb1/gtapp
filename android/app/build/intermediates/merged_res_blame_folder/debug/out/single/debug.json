@@ -1,0 +1,54 @@
+[
+    {
+        "merged": "com.example.groupthnk.app-merged_res-46:/drawable-v21_background.png.flat",
+        "source": "com.example.groupthnk.app-main-48:/drawable-v21/background.png"
+    },
+    {
+        "merged": "com.example.groupthnk.app-merged_res-46:/drawable-mdpi_splash.png.flat",
+        "source": "com.example.groupthnk.app-main-48:/drawable-mdpi/splash.png"
+    },
+    {
+        "merged": "com.example.groupthnk.app-merged_res-46:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.example.groupthnk.app-main-48:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.example.groupthnk.app-merged_res-46:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.example.groupthnk.app-main-48:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.example.groupthnk.app-merged_res-46:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.example.groupthnk.app-main-48:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.example.groupthnk.app-merged_res-46:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.example.groupthnk.app-main-48:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.example.groupthnk.app-merged_res-46:/drawable-hdpi_splash.png.flat",
+        "source": "com.example.groupthnk.app-main-48:/drawable-hdpi/splash.png"
+    },
+    {
+        "merged": "com.example.groupthnk.app-merged_res-46:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.example.groupthnk.app-main-48:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.example.groupthnk.app-merged_res-46:/drawable-xxxhdpi_splash.png.flat",
+        "source": "com.example.groupthnk.app-main-48:/drawable-xxxhdpi/splash.png"
+    },
+    {
+        "merged": "com.example.groupthnk.app-merged_res-46:/drawable-xxhdpi_splash.png.flat",
+        "source": "com.example.groupthnk.app-main-48:/drawable-xxhdpi/splash.png"
+    },
+    {
+        "merged": "com.example.groupthnk.app-merged_res-46:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.example.groupthnk.app-main-48:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.example.groupthnk.app-merged_res-46:/drawable-v21_launch_background.xml.flat",
+        "source": "com.example.groupthnk.app-main-48:/drawable-v21/launch_background.xml"
+    },
+    {
+        "merged": "com.example.groupthnk.app-merged_res-46:/drawable-xhdpi_splash.png.flat",
+        "source": "com.example.groupthnk.app-main-48:/drawable-xhdpi/splash.png"
+    }
+]

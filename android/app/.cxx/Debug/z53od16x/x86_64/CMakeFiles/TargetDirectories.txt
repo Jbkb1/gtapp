@@ -1,0 +1,2 @@
+C:/Users/joelb/Desktop/Groupthnk/social_app/android/app/.cxx/Debug/z53od16x/x86_64/CMakeFiles/edit_cache.dir
+C:/Users/joelb/Desktop/Groupthnk/social_app/android/app/.cxx/Debug/z53od16x/x86_64/CMakeFiles/rebuild_cache.dir

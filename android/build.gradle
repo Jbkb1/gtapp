@@ -1,0 +1,38 @@
+// ✅ Project-Level Build Gradle (android/build.gradle)
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://maven.google.com' }
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.1.0'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.0'
+        classpath 'com.google.gms:google-services:4.4.2' // Firebase
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url "https://www.jitpack.io" }
+        maven { url "https://raw.githubusercontent.com/tanersener/ffmpeg-kit/main" } // Optional but OK
+    }
+}
+
+// ✅ Fixes FFmpeg namespace issue
+subprojects {
+    afterEvaluate { project ->
+        if (project.name.contains("ffmpeg_kit_flutter")) {
+            project.android {
+                namespace = "com.ffmpeg.kit.flutter"
+            }
+        }
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

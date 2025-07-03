@@ -1,0 +1,27 @@
+// ✅ MUST COME FIRST — pluginManagement
+pluginManagement {
+    plugins {
+        id "com.android.application" version "8.2.1" apply false
+        id "com.android.library" version "8.2.1" apply false
+        id "org.jetbrains.kotlin.android" version "2.0.0" apply false
+    }
+
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+// ✅ THEN define the Flutter SDK path
+def flutterSdkPath = new Properties().with {
+    file("local.properties").withInputStream { load(it) }
+    getProperty("flutter.sdk")
+}
+assert flutterSdkPath != null : "flutter.sdk not set in local.properties"
+
+// ✅ Then include the Flutter plugin tooling
+includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
+
+// ✅ Then declare your app module
+include ":app"

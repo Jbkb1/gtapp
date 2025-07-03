@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "383238268529",
+    "project_id": "groupthnk-5",
+    "storage_bucket": "groupthnk-5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:383238268529:android:d2bdadfa10b9581c285dd0",
+        "android_client_info": {
+          "package_name": "com.example.groupthnk"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTKhM_bCsFFQGLy0uWwDKnd0PilBSsn9M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

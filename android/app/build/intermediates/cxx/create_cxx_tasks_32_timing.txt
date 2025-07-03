@@ -1,0 +1,461 @@
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 37ms
+    create-variant-model 13ms
+    create-ARMEABI_V7A-model 35ms
+    create-X86-model 11ms
+    create-X86_64-model 12ms
+    [gap of 80ms]
+  create-initial-cxx-model completed in 205ms
+  [gap of 23ms]
+create_cxx_tasks completed in 237ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 55ms
+    create-variant-model 24ms
+    create-ARMEABI_V7A-model 80ms
+    create-ARM64_V8A-model 14ms
+    create-X86-model 14ms
+    create-X86_64-model 12ms
+    create-module-model 10ms
+    create-ARMEABI_V7A-model 11ms
+    create-ARM64_V8A-model 11ms
+    create-X86_64-model 12ms
+    [gap of 15ms]
+    create-ARMEABI_V7A-model 11ms
+    [gap of 26ms]
+  create-initial-cxx-model completed in 322ms
+  [gap of 36ms]
+create_cxx_tasks completed in 372ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 40ms
+    create-variant-model 18ms
+    create-ARMEABI_V7A-model 66ms
+    create-ARM64_V8A-model 17ms
+    create-X86-model 16ms
+    [gap of 26ms]
+    create-ARM64_V8A-model 14ms
+    create-X86-model 15ms
+    create-X86_64-model 18ms
+    [gap of 30ms]
+    create-X86-model 10ms
+  create-initial-cxx-model completed in 289ms
+  [gap of 28ms]
+create_cxx_tasks completed in 326ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 23ms
+    [gap of 12ms]
+    create-variant-model 31ms
+    create-ARMEABI_V7A-model 44ms
+    create-ARM64_V8A-model 16ms
+    create-X86_64-model 12ms
+    create-module-model 13ms
+    [gap of 83ms]
+  create-initial-cxx-model completed in 251ms
+  [gap of 34ms]
+create_cxx_tasks completed in 298ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model 108ms
+create_cxx_tasks completed in 112ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 121ms
+    create-variant-model 26ms
+    create-ARMEABI_V7A-model 62ms
+    create-ARM64_V8A-model 13ms
+    create-X86-model 13ms
+    create-X86_64-model 20ms
+    [gap of 14ms]
+    create-ARMEABI_V7A-model 10ms
+    create-ARM64_V8A-model 14ms
+    [gap of 18ms]
+    create-module-model 10ms
+    [gap of 38ms]
+  create-initial-cxx-model completed in 375ms
+  [gap of 34ms]
+create_cxx_tasks completed in 422ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 36ms
+    create-variant-model 18ms
+    create-ARMEABI_V7A-model 47ms
+    create-ARM64_V8A-model 11ms
+    [gap of 10ms]
+    create-X86_64-model 15ms
+    [gap of 24ms]
+    create-ARM64_V8A-model 11ms
+    create-X86-model 10ms
+    [gap of 10ms]
+    create-module-model 15ms
+    create-ARMEABI_V7A-model 11ms
+    create-ARM64_V8A-model 17ms
+    create-X86-model 14ms
+    create-X86_64-model 21ms
+  create-initial-cxx-model completed in 290ms
+  [gap of 56ms]
+create_cxx_tasks completed in 354ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 32ms
+    create-variant-model 17ms
+    create-ARMEABI_V7A-model 56ms
+    create-ARM64_V8A-model 11ms
+    create-X86-model 14ms
+    create-X86_64-model 19ms
+    create-module-model 10ms
+    create-ARMEABI_V7A-model 12ms
+    create-ARM64_V8A-model 18ms
+    create-X86-model 36ms
+    create-X86_64-model 17ms
+    [gap of 17ms]
+    create-ARMEABI_V7A-model 10ms
+    [gap of 28ms]
+  create-initial-cxx-model completed in 318ms
+  [gap of 35ms]
+create_cxx_tasks completed in 363ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 30ms
+    create-variant-model 20ms
+    create-ARMEABI_V7A-model 42ms
+    create-ARM64_V8A-model 10ms
+    create-X86-model 13ms
+    create-X86_64-model 13ms
+    [gap of 11ms]
+    create-ARMEABI_V7A-model 10ms
+    create-ARM64_V8A-model 10ms
+    create-X86-model 13ms
+    [gap of 25ms]
+    create-ARMEABI_V7A-model 13ms
+    create-ARM64_V8A-model 11ms
+    [gap of 18ms]
+  create-initial-cxx-model completed in 247ms
+  [gap of 34ms]
+create_cxx_tasks completed in 291ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 54ms
+    create-variant-model 20ms
+    create-ARMEABI_V7A-model 52ms
+    create-ARM64_V8A-model 10ms
+    create-X86-model 19ms
+    [gap of 43ms]
+    create-X86_64-model 11ms
+    [gap of 43ms]
+  create-initial-cxx-model completed in 265ms
+  [gap of 35ms]
+create_cxx_tasks completed in 309ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 61ms
+    create-variant-model 24ms
+    create-ARMEABI_V7A-model 61ms
+    create-ARM64_V8A-model 11ms
+    create-X86-model 13ms
+    create-X86_64-model 14ms
+    [gap of 14ms]
+    create-ARMEABI_V7A-model 11ms
+    create-ARM64_V8A-model 11ms
+    create-X86-model 10ms
+    create-X86_64-model 11ms
+    create-module-model 10ms
+    create-ARMEABI_V7A-model 11ms
+    create-X86-model 11ms
+    create-X86_64-model 10ms
+  create-initial-cxx-model completed in 317ms
+  [gap of 39ms]
+create_cxx_tasks completed in 368ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 33ms
+    create-variant-model 18ms
+    create-ARMEABI_V7A-model 45ms
+    create-ARM64_V8A-model 11ms
+    create-X86-model 12ms
+    [gap of 22ms]
+    create-ARMEABI_V7A-model 13ms
+    create-ARM64_V8A-model 10ms
+    [gap of 18ms]
+    create-module-model 10ms
+    create-ARMEABI_V7A-model 11ms
+    create-ARM64_V8A-model 10ms
+    create-X86-model 10ms
+  create-initial-cxx-model completed in 248ms
+  [gap of 30ms]
+create_cxx_tasks completed in 287ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 20ms
+    create-variant-model 12ms
+    create-ARMEABI_V7A-model 69ms
+    create-ARM64_V8A-model 10ms
+    [gap of 26ms]
+    create-ARMEABI_V7A-model 10ms
+    [gap of 56ms]
+    create-X86-model 11ms
+  create-initial-cxx-model completed in 227ms
+  [gap of 34ms]
+create_cxx_tasks completed in 266ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model 96ms
+create_cxx_tasks completed in 101ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 30ms
+    create-variant-model 18ms
+    create-ARMEABI_V7A-model 70ms
+    create-ARM64_V8A-model 18ms
+    create-X86-model 183ms
+    create-X86_64-model 28ms
+    create-module-model 11ms
+    create-ARMEABI_V7A-model 13ms
+    create-ARM64_V8A-model 12ms
+    create-X86-model 344ms
+    create-X86_64-model 12ms
+    create-module-model 106ms
+    [gap of 17ms]
+    create-ARM64_V8A-model 65ms
+    create-X86-model 80ms
+    create-X86_64-model 12ms
+  create-initial-cxx-model completed in 1050ms
+  [gap of 47ms]
+create_cxx_tasks completed in 1106ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 102ms
+    [gap of 10ms]
+    create-variant-model 48ms
+    create-ARMEABI_V7A-model 109ms
+    create-ARM64_V8A-model 20ms
+    create-X86-model 30ms
+    create-X86_64-model 21ms
+    create-module-model 12ms
+    create-variant-model 16ms
+    create-ARMEABI_V7A-model 20ms
+    create-ARM64_V8A-model 21ms
+    create-X86-model 38ms
+    create-X86_64-model 21ms
+    create-module-model 14ms
+    create-variant-model 18ms
+    create-ARMEABI_V7A-model 18ms
+    create-ARM64_V8A-model 20ms
+    create-X86-model 15ms
+    create-X86_64-model 19ms
+  create-initial-cxx-model completed in 599ms
+  [gap of 62ms]
+create_cxx_tasks completed in 683ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 84ms
+    [gap of 11ms]
+    create-variant-model 44ms
+    create-ARMEABI_V7A-model 116ms
+    create-ARM64_V8A-model 27ms
+    create-X86-model 27ms
+    create-X86_64-model 31ms
+    create-module-model 21ms
+    create-variant-model 18ms
+    create-ARMEABI_V7A-model 39ms
+    create-ARM64_V8A-model 52ms
+    create-X86-model 32ms
+    create-X86_64-model 29ms
+    create-module-model 34ms
+    create-variant-model 14ms
+    create-ARMEABI_V7A-model 18ms
+    create-ARM64_V8A-model 18ms
+    create-X86-model 19ms
+    create-X86_64-model 19ms
+  create-initial-cxx-model completed in 685ms
+  [gap of 86ms]
+create_cxx_tasks completed in 793ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 64ms
+    [gap of 16ms]
+    create-variant-model 32ms
+    create-ARMEABI_V7A-model 80ms
+    create-ARM64_V8A-model 16ms
+    create-X86-model 32ms
+    create-X86_64-model 16ms
+    create-module-model 16ms
+    create-variant-model 15ms
+    create-ARMEABI_V7A-model 16ms
+    create-ARM64_V8A-model 16ms
+    create-X86-model 16ms
+    create-X86_64-model 16ms
+    create-module-model 16ms
+    create-variant-model 16ms
+    create-ARMEABI_V7A-model 15ms
+    create-ARM64_V8A-model 17ms
+    create-X86-model 15ms
+    create-X86_64-model 30ms
+  create-initial-cxx-model completed in 460ms
+  [gap of 66ms]
+create_cxx_tasks completed in 542ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 76ms
+    [gap of 10ms]
+    create-variant-model 42ms
+    create-ARMEABI_V7A-model 55ms
+    create-ARM64_V8A-model 11ms
+    create-X86-model 18ms
+    create-X86_64-model 33ms
+    create-module-model 21ms
+    create-variant-model 18ms
+    create-ARMEABI_V7A-model 17ms
+    create-ARM64_V8A-model 12ms
+    create-X86-model 25ms
+    create-X86_64-model 19ms
+    [gap of 10ms]
+    create-variant-model 11ms
+    create-ARMEABI_V7A-model 12ms
+    create-ARM64_V8A-model 15ms
+    create-X86-model 15ms
+    create-X86_64-model 16ms
+  create-initial-cxx-model completed in 459ms
+  [gap of 43ms]
+create_cxx_tasks completed in 509ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model
+      [gap of 32ms]
+      create-project-model 16ms
+      [gap of 97ms]
+    create-module-model completed in 145ms
+    [gap of 13ms]
+    create-variant-model 65ms
+    create-ARMEABI_V7A-model 102ms
+    create-ARM64_V8A-model 32ms
+    create-X86-model 48ms
+    create-X86_64-model 31ms
+    create-module-model
+      [gap of 16ms]
+      create-project-model 16ms
+      [gap of 16ms]
+    create-module-model completed in 48ms
+    create-variant-model 16ms
+    create-ARMEABI_V7A-model 48ms
+    create-ARM64_V8A-model 32ms
+    create-X86-model 18ms
+    create-X86_64-model 14ms
+    create-module-model 25ms
+    create-variant-model 12ms
+    create-ARM64_V8A-model 32ms
+    create-X86-model 32ms
+    create-X86_64-model 16ms
+  create-initial-cxx-model completed in 755ms
+  [gap of 108ms]
+create_cxx_tasks completed in 895ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 122ms
+    [gap of 18ms]
+    create-variant-model 60ms
+    create-ARMEABI_V7A-model 147ms
+    create-ARM64_V8A-model 35ms
+    create-X86-model 37ms
+    create-X86_64-model 32ms
+    create-module-model 12ms
+    create-variant-model 11ms
+    create-ARMEABI_V7A-model 21ms
+    create-ARM64_V8A-model 32ms
+    create-X86-model 28ms
+    create-X86_64-model 37ms
+    create-module-model 34ms
+    create-variant-model 25ms
+    create-ARMEABI_V7A-model 27ms
+    create-ARM64_V8A-model 26ms
+    create-X86-model 19ms
+    create-X86_64-model 19ms
+  create-initial-cxx-model completed in 774ms
+  [gap of 67ms]
+create_cxx_tasks completed in 856ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 48ms
+    create-variant-model 32ms
+    create-ARMEABI_V7A-model 64ms
+    create-ARM64_V8A-model 28ms
+    create-X86-model 19ms
+    create-module-model 15ms
+    create-variant-model 16ms
+    create-ARMEABI_V7A-model 16ms
+    create-ARM64_V8A-model 16ms
+    create-X86-model 16ms
+    create-X86_64-model 16ms
+    create-module-model 16ms
+    create-variant-model 19ms
+    create-ARMEABI_V7A-model 14ms
+    create-X86-model 16ms
+    create-X86_64-model 23ms
+  create-initial-cxx-model completed in 390ms
+  [gap of 35ms]
+create_cxx_tasks completed in 425ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model
+    create-module-model 39ms
+    create-variant-model 20ms
+    create-ARMEABI_V7A-model 51ms
+    create-ARM64_V8A-model 13ms
+    create-X86-model 13ms
+    create-X86_64-model 11ms
+    [gap of 13ms]
+    create-ARMEABI_V7A-model 10ms
+    [gap of 71ms]
+  create-initial-cxx-model completed in 250ms
+  [gap of 36ms]
+create_cxx_tasks completed in 297ms
+
+# C/C++ build system timings
+create_cxx_tasks
+  create-initial-cxx-model 118ms
+create_cxx_tasks completed in 122ms
+

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gcm_defaultSenderId" translatable="false">383238268529</string>
+    <string name="google_api_key" translatable="false">AIzaSyDTKhM_bCsFFQGLy0uWwDKnd0PilBSsn9M</string>
+    <string name="google_app_id" translatable="false">1:383238268529:android:d2bdadfa10b9581c285dd0</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDTKhM_bCsFFQGLy0uWwDKnd0PilBSsn9M</string>
+    <string name="google_storage_bucket" translatable="false">groupthnk-5.firebasestorage.app</string>
+    <string name="project_id" translatable="false">groupthnk-5</string>
+</resources>
