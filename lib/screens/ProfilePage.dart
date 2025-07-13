@@ -5,6 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:social_app/firebaseService.dart';
 import 'package:social_app/screens/EditProfile.dart';
 import 'FollowersFollowing.dart'; 
+import 'GroupDashboard.dart';
 
 class ProfilePage extends StatefulWidget {
   @override
@@ -267,32 +268,48 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
     );
   }
 
-  Widget _buildChallengesTab(ThemeData theme, ColorScheme colorScheme) {
-    return StreamBuilder<QuerySnapshot>(
-      stream: _firestore.collection('user_progress').doc(userId).collection('challenges').snapshots(),
-      builder: (context, snapshot) {
-        if (!snapshot.hasData) return Center(child: CircularProgressIndicator());
+Widget _buildChallengesTab(ThemeData theme, ColorScheme colorScheme) {
+  return StreamBuilder<QuerySnapshot>(
+    stream: _firestore
+        .collection('users')
+        .doc(userId)
+        .collection('joinedChallenges')
+        .snapshots(),
+    builder: (context, snapshot) {
+      if (!snapshot.hasData) return Center(child: CircularProgressIndicator());
 
-        final challenges = snapshot.data!.docs;
-        return ListView.builder(
-          itemCount: challenges.length,
-          itemBuilder: (context, index) {
-            final data = challenges[index].data() as Map<String, dynamic>;
-            final name = data['name'] ?? 'Challenge';
-            final progress = (data['progress'] ?? 0) / 100.0;
-            return ListTile(
-              title: Text(name, style: theme.textTheme.bodyLarge),
-              subtitle: LinearProgressIndicator(
-                value: progress,
-                backgroundColor: colorScheme.background.withOpacity(0.5),
-                color: Colors.lightBlue, // keep blue accent
-              ),
-            );
-          },
-        );
-      },
-    );
-  }
+      final challenges = snapshot.data!.docs;
+
+      return ListView.builder(
+        itemCount: challenges.length,
+        itemBuilder: (context, index) {
+          final data = challenges[index].data() as Map<String, dynamic>;
+          final name = data['title'] ?? 'Challenge';
+          final groupId = data['groupId'] ?? '';
+          final challengeId = challenges[index].id;
+          final progress = (data['progress'] ?? 0) / 100.0;
+
+          return ListTile(
+            title: Text(name, style: theme.textTheme.bodyLarge),
+            subtitle: LinearProgressIndicator(
+              value: progress,
+              backgroundColor: colorScheme.background.withOpacity(0.5),
+              color: Colors.lightBlue,
+            ),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => GroupDashboardScreen(groupId: groupId),
+                ),
+              );
+            },
+          );
+        },
+      );
+    },
+  );
+}
 
   Widget _buildBadgesTab(ThemeData theme, ColorScheme colorScheme) {
     return Center(

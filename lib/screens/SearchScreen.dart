@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'OtherUsersProfile.dart';
 import 'GroupDashboard.dart';
+import 'groupProfile.dart';
 
 class SearchScreen extends StatefulWidget {
   @override
@@ -138,11 +139,11 @@ class _GroupsTabState extends State<GroupsTab> {
             return ListTile(
               title: Text(data['name'] ?? '', style: theme.textTheme.bodyLarge),
               subtitle: Text(data['category'] ?? '', style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurface.withOpacity(0.6))),
-              onTap: () {
+onTap: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => GroupDashboardScreen(groupId: docs[index].id),
+                    builder: (_) => GroupProfileScreen(groupId: docs[index].id),
                   ),
                 );
               },

@@ -62,6 +62,23 @@ class _GroupDashboardScreenState extends State<GroupDashboardScreen> {
       'caption': caption,
       'imagePath': pickedFile.path,
     };
+    // Also store the challenge in user_progress if not already present
+final challengeRef = FirebaseFirestore.instance
+    .collection('user_progress')
+    .doc(userId)
+    .collection('challenges')
+    .doc(challengeId);
+
+final challengeSnapshot = await challengeRef.get();
+if (!challengeSnapshot.exists) {
+  await challengeRef.set({
+    'name': challengeTitle,
+    'groupId': widget.groupId,
+    'progress': 0,
+    'joinedAt': Timestamp.now(),
+  });
+}
+
 
     await checkinRef.set(feedData);
     await FirebaseFirestore.instance.collection('groups').doc(widget.groupId).collection('feed').add(feedData);

@@ -62,11 +62,12 @@ class LeaderboardPage extends StatelessWidget {
         backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
         centerTitle: true,
       ),
-      body: FutureBuilder<QuerySnapshot>(
-        future: FirebaseFirestore.instance
-            .collection('users')
-            .orderBy('streak', descending: true)
-            .get(),
+     body: StreamBuilder<QuerySnapshot>(
+  stream: FirebaseFirestore.instance
+      .collection('users')
+      .orderBy('streak', descending: true)
+      .snapshots(),
+
         builder: (context, snapshot) {
           if (!snapshot.hasData) return Center(child: CircularProgressIndicator());
 
