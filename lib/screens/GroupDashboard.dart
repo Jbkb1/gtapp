@@ -9,7 +9,7 @@ import 'dart:io';
 class GroupDashboardScreen extends StatefulWidget {
   final String groupId;
 
-  GroupDashboardScreen({required this.groupId});
+  const GroupDashboardScreen({super.key, required this.groupId});
 
   @override
   _GroupDashboardScreenState createState() => _GroupDashboardScreenState();
@@ -210,8 +210,8 @@ if (!challengeSnapshot.exists) {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text('Group Dashboard', style: theme.textTheme.titleLarge?.copyWith(color: colorScheme.onBackground)),
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        title: Text('Group Dashboard', style: theme.textTheme.titleLarge?.copyWith(color: colorScheme.onSurface)),
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
       ),
       floatingActionButton: isAdmin
           ? Padding(
@@ -226,8 +226,8 @@ if (!challengeSnapshot.exists) {
                   );
                 },
                 backgroundColor: Colors.lightBlueAccent,
-                child: Icon(Icons.add, color: Colors.white),
                 tooltip: 'Create Challenge',
+                child: Icon(Icons.add, color: Colors.white),
               ),
             )
           : null,
@@ -259,7 +259,7 @@ if (!challengeSnapshot.exists) {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(groupName, style: theme.textTheme.titleLarge?.copyWith(
-                            color: colorScheme.onBackground,
+                            color: colorScheme.onSurface,
                             fontWeight: FontWeight.bold,
                           )),
                           Text('Goal: $groupGoal', style: theme.textTheme.bodySmall?.copyWith(
@@ -302,7 +302,7 @@ if (!challengeSnapshot.exists) {
                                           child: Text(
                                             challengeTitle,
                                             style: theme.textTheme.titleMedium?.copyWith(
-                                              color: colorScheme.onBackground,
+                                              color: colorScheme.onSurface,
                                               fontWeight: FontWeight.bold,
                                             ),
                                           ),
@@ -383,7 +383,7 @@ if (!challengeSnapshot.exists) {
                 Text(
                   "Recent Check-ins",
                   style: theme.textTheme.titleMedium?.copyWith(
-                    color: colorScheme.onBackground,
+                    color: colorScheme.onSurface,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -406,7 +406,7 @@ if (!challengeSnapshot.exists) {
                       itemBuilder: (context, index) {
                         final data = checkins[index].data() as Map<String, dynamic>;
                         return Card(
-                          color: colorScheme.surfaceVariant,
+                          color: colorScheme.surfaceContainerHighest,
                           margin: EdgeInsets.symmetric(vertical: 6),
                           child: ListTile(
                             leading: CircleAvatar(
@@ -475,7 +475,7 @@ if (!challengeSnapshot.exists) {
           child: LinearProgressIndicator(
             value: progress,
             minHeight: 8,
-            backgroundColor: colorScheme.background.withOpacity(0.5),
+            backgroundColor: colorScheme.surface.withOpacity(0.5),
             color: Colors.lightBlueAccent,
           ),
         ),

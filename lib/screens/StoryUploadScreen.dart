@@ -7,6 +7,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:path/path.dart' as path;
 
 class StoryUploadScreen extends StatefulWidget {
+  const StoryUploadScreen({super.key});
+
   @override
   _StoryUploadScreenState createState() => _StoryUploadScreenState();
 }

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class PermissionManagementScreen extends StatefulWidget {
+  const PermissionManagementScreen({super.key});
+
   @override
   _PermissionManagementScreenState createState() => _PermissionManagementScreenState();
 }
@@ -89,7 +91,7 @@ class _PermissionManagementScreenState extends State<PermissionManagementScreen>
             color: Colors.lightBlue,
           ),
         ),
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
       ),
       body: ListView(
         padding: EdgeInsets.only(top: 12),
@@ -117,7 +119,7 @@ class _PermissionManagementScreenState extends State<PermissionManagementScreen>
             : colorScheme.onSurface.withOpacity(0.7);
 
     return Card(
-      color: colorScheme.surfaceVariant ?? Colors.grey[900],
+      color: colorScheme.surfaceContainerHighest ?? Colors.grey[900],
       margin: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: ListTile(
         leading: Icon(
@@ -126,7 +128,7 @@ class _PermissionManagementScreenState extends State<PermissionManagementScreen>
         ),
         title: Text(
           name,
-          style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+          style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
         ),
         subtitle: Text(
           isGranted
@@ -138,11 +140,11 @@ class _PermissionManagementScreenState extends State<PermissionManagementScreen>
         ),
         trailing: ElevatedButton(
           onPressed: () => _requestPermission(permission, name),
-          child: Text(isGranted ? "Recheck" : "Allow"),
           style: ElevatedButton.styleFrom(
             backgroundColor: isGranted ? Colors.grey : Colors.lightBlue,
             foregroundColor: Colors.white,
           ),
+          child: Text(isGranted ? "Recheck" : "Allow"),
         ),
       ),
     );

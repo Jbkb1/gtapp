@@ -12,6 +12,8 @@ import 'langRegion.dart';
 class ManageAccountScreen extends StatelessWidget {
   final FirebaseService _firebaseService = FirebaseService();
 
+  ManageAccountScreen({super.key});
+
   void _showDeleteAccountDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -68,7 +70,7 @@ class ManageAccountScreen extends StatelessWidget {
             color: Colors.lightBlue, // keep blue accent
           ),
         ),
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
         iconTheme: IconThemeData(color: Colors.lightBlue),
       ),
       body: Padding(
@@ -188,11 +190,11 @@ class ManageAccountScreen extends StatelessWidget {
   }) {
     return Card(
       margin: EdgeInsets.symmetric(vertical: 4),
-      color: colorScheme.surfaceVariant ?? Colors.grey[900],
+      color: colorScheme.surfaceContainerHighest ?? Colors.grey[900],
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       child: ListTile(
         leading: Icon(icon, color: Colors.lightBlue, size: 22),
-        title: Text(title, style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground, fontSize: 15, fontWeight: FontWeight.bold)),
+        title: Text(title, style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface, fontSize: 15, fontWeight: FontWeight.bold)),
         subtitle: Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurface.withOpacity(0.7), fontSize: 12)),
         trailing: Icon(Icons.arrow_forward_ios, color: Colors.lightBlue, size: 16),
         onTap: onTap,

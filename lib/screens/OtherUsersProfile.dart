@@ -5,7 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 class OtherUserProfilePage extends StatefulWidget {
   final String otherUserId;
 
-  OtherUserProfilePage({required this.otherUserId});
+  const OtherUserProfilePage({super.key, required this.otherUserId});
 
   @override
   _OtherUserProfilePageState createState() => _OtherUserProfilePageState();
@@ -100,8 +100,8 @@ class _OtherUserProfilePageState extends State<OtherUserProfilePage> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text('$username', style: theme.textTheme.titleLarge?.copyWith(color: Colors.lightBlue)),
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        title: Text(username, style: theme.textTheme.titleLarge?.copyWith(color: Colors.lightBlue)),
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
         iconTheme: IconThemeData(color: Colors.lightBlue),
       ),
       body: Padding(
@@ -118,7 +118,7 @@ class _OtherUserProfilePageState extends State<OtherUserProfilePage> {
             Text(
               fullName,
               style: theme.textTheme.bodyLarge?.copyWith(
-                color: colorScheme.onBackground,
+                color: colorScheme.onSurface,
                 fontSize: 18,
               ),
             ),
@@ -170,7 +170,7 @@ class _OtherUserProfilePageState extends State<OtherUserProfilePage> {
         Text(
           '$count',
           style: theme.textTheme.bodyLarge?.copyWith(
-            color: colorScheme.onBackground,
+            color: colorScheme.onSurface,
             fontSize: 20,
             fontWeight: FontWeight.bold,
           ),

@@ -3,7 +3,7 @@ import 'package:social_app/firebaseService.dart';
 
 class GoalsPage extends StatefulWidget {
   final double goalProgress; // Current progress percentage
-  GoalsPage({required this.goalProgress});
+  const GoalsPage({super.key, required this.goalProgress});
 
   @override
   _GoalsPageState createState() => _GoalsPageState();

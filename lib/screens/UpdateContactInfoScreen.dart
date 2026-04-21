@@ -3,6 +3,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class UpdateContactInfoScreen extends StatefulWidget {
+  const UpdateContactInfoScreen({super.key});
+
   @override
   _UpdateContactInfoScreenState createState() => _UpdateContactInfoScreenState();
 }
@@ -72,7 +74,7 @@ class _UpdateContactInfoScreenState extends State<UpdateContactInfoScreen> {
             color: Colors.lightBlue,
           ),
         ),
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
       ),
       backgroundColor: theme.scaffoldBackgroundColor,
       body: Padding(
@@ -85,7 +87,7 @@ class _UpdateContactInfoScreenState extends State<UpdateContactInfoScreen> {
               style: theme.textTheme.bodyLarge?.copyWith(
                 fontSize: 16.0,
                 fontWeight: FontWeight.bold,
-                color: colorScheme.onBackground,
+                color: colorScheme.onSurface,
               ),
             ),
             SizedBox(height: 20),
@@ -98,10 +100,10 @@ class _UpdateContactInfoScreenState extends State<UpdateContactInfoScreen> {
                 prefixIcon: Icon(Icons.email, color: Colors.lightBlue),
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                 filled: true,
-                fillColor: colorScheme.surfaceVariant ?? Colors.grey[900],
+                fillColor: colorScheme.surfaceContainerHighest ?? Colors.grey[900],
                 labelStyle: TextStyle(color: colorScheme.onSurface),
               ),
-              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
             ),
             SizedBox(height: 20),
 
@@ -114,10 +116,10 @@ class _UpdateContactInfoScreenState extends State<UpdateContactInfoScreen> {
                 prefixIcon: Icon(Icons.phone, color: Colors.lightBlue),
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                 filled: true,
-                fillColor: colorScheme.surfaceVariant ?? Colors.grey[900],
+                fillColor: colorScheme.surfaceContainerHighest ?? Colors.grey[900],
                 labelStyle: TextStyle(color: colorScheme.onSurface),
               ),
-              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
             ),
             SizedBox(height: 30),
 
@@ -125,12 +127,12 @@ class _UpdateContactInfoScreenState extends State<UpdateContactInfoScreen> {
             Center(
               child: ElevatedButton(
                 onPressed: _updateContactInfo,
-                child: Text('Save Changes', style: TextStyle(color: Colors.white)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.lightBlue,
                   padding: EdgeInsets.symmetric(horizontal: 40, vertical: 12),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
+                child: Text('Save Changes', style: TextStyle(color: Colors.white)),
               ),
             ),
           ],

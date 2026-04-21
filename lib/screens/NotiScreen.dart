@@ -5,6 +5,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 class NotificationScreen extends StatelessWidget {
   final String currentUserId = FirebaseAuth.instance.currentUser!.uid;
 
+  const NotificationScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -22,7 +24,7 @@ class NotificationScreen extends StatelessWidget {
           ),
         ),
         centerTitle: true,
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
       ),
       backgroundColor: theme.scaffoldBackgroundColor,
       body: StreamBuilder<QuerySnapshot>(
@@ -33,8 +35,9 @@ class NotificationScreen extends StatelessWidget {
             .orderBy('timestamp', descending: true)
             .snapshots(),
         builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting)
+          if (snapshot.connectionState == ConnectionState.waiting) {
             return Center(child: CircularProgressIndicator());
+          }
 
           final notifications = snapshot.data?.docs ?? [];
 

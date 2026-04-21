@@ -5,6 +5,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class CalendarScreen extends StatefulWidget {
+  const CalendarScreen({super.key});
+
   @override
   _CalendarScreenState createState() => _CalendarScreenState();
 }
@@ -122,7 +124,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
         automaticallyImplyLeading: false,
         title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -135,7 +137,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 ),
                 SizedBox(width: 10),
                 IconButton(
-                  icon: FaIcon(FontAwesomeIcons.plus, color: colorScheme.onBackground),
+                  icon: FaIcon(FontAwesomeIcons.plus, color: colorScheme.onSurface),
                   onPressed: _showAddEventDialog,
                 ),
               ],
@@ -180,11 +182,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
               formatButtonVisible: false,
               titleCentered: true,
               titleTextStyle: (theme.textTheme.titleMedium ?? const TextStyle()).copyWith(
-                color: colorScheme.onBackground,
+                color: colorScheme.onSurface,
                 fontWeight: FontWeight.bold,
               ),
-              leftChevronIcon: Icon(Icons.chevron_left, color: colorScheme.onBackground),
-              rightChevronIcon: Icon(Icons.chevron_right, color: colorScheme.onBackground),
+              leftChevronIcon: Icon(Icons.chevron_left, color: colorScheme.onSurface),
+              rightChevronIcon: Icon(Icons.chevron_right, color: colorScheme.onSurface),
             ),
           ),
           SizedBox(height: 10),
@@ -199,7 +201,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                         title: Text(
                           event?['display'] ?? '',
                           style: theme.textTheme.bodyLarge?.copyWith(
-                            color: isChallenge ? Colors.orange : colorScheme.onBackground,
+                            color: isChallenge ? Colors.orange : colorScheme.onSurface,
                             fontWeight: isChallenge ? FontWeight.bold : FontWeight.normal,
                           ),
                         ),

@@ -5,6 +5,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:social_app/screens/OtherUsersProfile.dart';
 
 class LeaderboardPage extends StatelessWidget {
+  const LeaderboardPage({super.key});
+
   // Only used if tier data isn't in Firestore
   String getTier(int streak) {
     if (streak >= 100) return 'Elite';
@@ -55,11 +57,11 @@ class LeaderboardPage extends StatelessWidget {
         title: Text(
           '🔥 Streak Leaderboard',
           style: theme.textTheme.titleLarge?.copyWith(
-            color: colorScheme.onBackground,
+            color: colorScheme.onSurface,
             fontWeight: FontWeight.bold,
           ),
         ),
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
         centerTitle: true,
       ),
      body: StreamBuilder<QuerySnapshot>(
@@ -82,7 +84,7 @@ class LeaderboardPage extends StatelessWidget {
               if (currentUserIndex != -1)
                 Container(
                   padding: EdgeInsets.all(16),
-                  color: colorScheme.surfaceVariant ?? Colors.black87,
+                  color: colorScheme.surfaceContainerHighest ?? Colors.black87,
                   child: Row(
                     children: [
                       CircleAvatar(
@@ -98,7 +100,7 @@ class LeaderboardPage extends StatelessWidget {
                             Text(
                               allUsers[currentUserIndex]['username'] ?? 'You',
                               style: theme.textTheme.bodyLarge?.copyWith(
-                                color: colorScheme.onBackground,
+                                color: colorScheme.onSurface,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -163,7 +165,7 @@ class LeaderboardPage extends StatelessWidget {
                     ),
                     title: Text(
                       data['username'] ?? 'User',
-                      style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+                      style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
                     ),
                     subtitle: Row(
                       children: [

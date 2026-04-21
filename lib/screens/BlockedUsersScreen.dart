@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:social_app/firebaseService.dart';
 
 class BlockedUsersScreen extends StatefulWidget {
+  const BlockedUsersScreen({super.key});
+
   @override
   _BlockedUsersScreenState createState() => _BlockedUsersScreenState();
 }
@@ -51,7 +53,7 @@ class _BlockedUsersScreenState extends State<BlockedUsersScreen> {
             color: Colors.lightBlue,
           ),
         ),
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
       ),
       body: isLoading
           ? Center(child: CircularProgressIndicator(color: Colors.lightBlue))
@@ -71,20 +73,20 @@ class _BlockedUsersScreenState extends State<BlockedUsersScreen> {
                     final userId = blockedUsers[index];
                     return ListTile(
                       leading: CircleAvatar(
-                        backgroundColor: colorScheme.surfaceVariant ?? Colors.grey[300],
+                        backgroundColor: colorScheme.surfaceContainerHighest ?? Colors.grey[300],
                         child: Icon(Icons.person, color: Colors.blue),
                       ),
                       title: Text(
                         userId,
-                        style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+                        style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
                       ),
                       trailing: ElevatedButton(
                         onPressed: () => _unblockUser(userId),
-                        child: Text('Unblock'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.red,
                           foregroundColor: Colors.white,
                         ),
+                        child: Text('Unblock'),
                       ),
                     );
                   },

@@ -5,6 +5,8 @@ import 'package:social_app/firebaseService.dart';
 import 'package:social_app/screens/UserPreferences.dart';
 
 class CreateAccountScreen extends StatefulWidget {
+  const CreateAccountScreen({super.key});
+
   @override
   _CreateAccountScreenState createState() => _CreateAccountScreenState();
 }
@@ -256,8 +258,7 @@ final FirebaseService _firebaseService = FirebaseService();
                               onPrimary: Colors.white,
                               surface: Colors.grey[900]!,
                               onSurface: Colors.white,
-                            ),
-                            dialogBackgroundColor: Colors.black,
+                            ), dialogTheme: DialogThemeData(backgroundColor: Colors.black),
                           ),
                           child: child!,
                         ),

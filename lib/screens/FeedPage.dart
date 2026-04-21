@@ -18,6 +18,8 @@ import 'Leaderboard.dart';
 import 'package:social_app/screens/OtherUsersProfile.dart';
 
 class FeedPage extends StatefulWidget {
+  const FeedPage({super.key});
+
   @override
   _FeedPageState createState() => _FeedPageState();
 }
@@ -77,7 +79,7 @@ class _FeedPageState extends State<FeedPage> {
                     Row(
                       children: [
                         IconButton(
-                          icon: FaIcon(FontAwesomeIcons.bolt, color: colorScheme.onBackground),
+                          icon: FaIcon(FontAwesomeIcons.bolt, color: colorScheme.onSurface),
                           onPressed: () => showDialog(
                             context: context,
                             builder: (context) => NotificationScreen(),
@@ -85,7 +87,7 @@ class _FeedPageState extends State<FeedPage> {
                         ),
                         SizedBox(width: 10),
                         IconButton(
-                          icon: FaIcon(FontAwesomeIcons.inbox, color: colorScheme.onBackground),
+                          icon: FaIcon(FontAwesomeIcons.inbox, color: colorScheme.onSurface),
                           onPressed: () {
                             Navigator.push(
                               context,
@@ -99,7 +101,7 @@ class _FeedPageState extends State<FeedPage> {
                     Row(
                       children: [
                         IconButton(
-                          icon: FaIcon(FontAwesomeIcons.bars, color: colorScheme.onBackground),
+                          icon: FaIcon(FontAwesomeIcons.bars, color: colorScheme.onSurface),
                           onPressed: () {
                             Navigator.push(context, MaterialPageRoute(builder: (context) => SettingsScreen()));
                           },
@@ -131,6 +133,8 @@ class _FeedPageState extends State<FeedPage> {
 }
 
 class FeedPosts extends StatelessWidget {
+  const FeedPosts({super.key});
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -220,7 +224,7 @@ class PostCard extends StatefulWidget {
   final String? challengeName;
   final String? groupName;
 
-  const PostCard({
+  const PostCard({super.key, 
     required this.userName,
     required this.userImage,
     required this.contentImage,

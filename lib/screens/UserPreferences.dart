@@ -5,6 +5,8 @@ import 'package:social_app/screens/FeedPage.dart';
 
 
 class UserPreferencesScreen extends StatefulWidget {
+  const UserPreferencesScreen({super.key});
+
   @override
   _UserPreferencesScreenState createState() => _UserPreferencesScreenState();
 }

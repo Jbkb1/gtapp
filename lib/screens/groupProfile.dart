@@ -6,7 +6,7 @@ import 'GroupDashboard.dart';
 class GroupProfileScreen extends StatefulWidget {
   final String groupId;
 
-  GroupProfileScreen({required this.groupId});
+  const GroupProfileScreen({super.key, required this.groupId});
 
   @override
   _GroupProfileScreenState createState() => _GroupProfileScreenState();

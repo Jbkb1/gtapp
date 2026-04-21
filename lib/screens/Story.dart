@@ -7,7 +7,7 @@ import 'dart:async';
 
 class StoryScreen extends StatefulWidget {
   final String userId;
-  const StoryScreen({required this.userId});
+  const StoryScreen({super.key, required this.userId});
 
   @override
   _StoryScreenState createState() => _StoryScreenState();
@@ -45,7 +45,7 @@ class _StoryScreenState extends State<StoryScreen> {
     }).toList();
 
     setState(() {
-      _stories = validStories.map((doc) => doc.data() as Map<String, dynamic>).toList();
+      _stories = validStories.map((doc) => doc.data()).toList();
       _storyDocIds = validStories.map((doc) => doc.id).toList();
     });
 

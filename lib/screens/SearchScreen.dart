@@ -6,6 +6,8 @@ import 'GroupDashboard.dart';
 import 'groupProfile.dart';
 
 class SearchScreen extends StatefulWidget {
+  const SearchScreen({super.key});
+
   @override
   _SearchScreenState createState() => _SearchScreenState();
 }
@@ -38,7 +40,7 @@ class _SearchScreenState extends State<SearchScreen> with SingleTickerProviderSt
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
         title: TextField(
           cursorColor: colorScheme.primary,
           onChanged: _updateSearchQuery,
@@ -60,7 +62,7 @@ class _SearchScreenState extends State<SearchScreen> with SingleTickerProviderSt
           indicatorColor: colorScheme.primary,
           labelColor: colorScheme.primary,
           unselectedLabelColor: colorScheme.onSurface.withOpacity(0.6),
-          overlayColor: MaterialStateProperty.all(Colors.lightBlueAccent.withOpacity(0.1)), // <-- add this line
+          overlayColor: WidgetStateProperty.all(Colors.lightBlueAccent.withOpacity(0.1)), // <-- add this line
           tabs: [
             Tab(text: 'Groups'),
             Tab(text: 'People'),
@@ -80,7 +82,7 @@ class _SearchScreenState extends State<SearchScreen> with SingleTickerProviderSt
 
 class GroupsTab extends StatefulWidget {
   final String searchQuery;
-  GroupsTab({required this.searchQuery});
+  const GroupsTab({super.key, required this.searchQuery});
 
   @override
   _GroupsTabState createState() => _GroupsTabState();
@@ -116,7 +118,7 @@ class _GroupsTabState extends State<GroupsTab> {
     if (widget.searchQuery.isNotEmpty) {
       query = query
         .where('name', isGreaterThanOrEqualTo: widget.searchQuery)
-        .where('name', isLessThanOrEqualTo: widget.searchQuery + '\uf8ff');
+        .where('name', isLessThanOrEqualTo: '${widget.searchQuery}\uf8ff');
     } else if (userInterests.isNotEmpty) {
       query = query.where('category', whereIn: userInterests);
     }
@@ -157,7 +159,7 @@ onTap: () {
 
 class PeopleTab extends StatelessWidget {
   final String searchQuery;
-  PeopleTab({required this.searchQuery});
+  const PeopleTab({super.key, required this.searchQuery});
 
   @override
   Widget build(BuildContext context) {
@@ -168,7 +170,7 @@ class PeopleTab extends StatelessWidget {
       stream: FirebaseFirestore.instance
           .collection('users')
           .where('username', isGreaterThanOrEqualTo: searchQuery)
-          .where('username', isLessThanOrEqualTo: searchQuery + '\uf8ff')
+          .where('username', isLessThanOrEqualTo: '$searchQuery\uf8ff')
           .snapshots(),
       builder: (context, snapshot) {
         if (!snapshot.hasData) return Center(child: CircularProgressIndicator());

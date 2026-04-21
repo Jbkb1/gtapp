@@ -8,6 +8,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:social_app/firebaseService.dart';
 
 class MakeAPostPage extends StatefulWidget {
+  const MakeAPostPage({super.key});
+
   @override
   _MakeAPostPageState createState() => _MakeAPostPageState();
 }
@@ -166,8 +168,8 @@ class _MakeAPostPageState extends State<MakeAPostPage> {
                       FloatingActionButton(
                         heroTag: 'gallery',
                         backgroundColor: Colors.black,
-                        child: Icon(Icons.photo_library, color: Colors.white),
                         onPressed: _pickFromGallery,
+                        child: Icon(Icons.photo_library, color: Colors.white),
                       ),
                       GestureDetector(
                         onLongPressStart: (_) => _startVideoRecording(),
@@ -182,8 +184,8 @@ class _MakeAPostPageState extends State<MakeAPostPage> {
                       FloatingActionButton(
                         heroTag: 'flip',
                         backgroundColor: Colors.black,
-                        child: Icon(Icons.flip_camera_android, color: Colors.white),
                         onPressed: _flipCamera,
+                        child: Icon(Icons.flip_camera_android, color: Colors.white),
                       ),
                     ],
                   ),
@@ -253,11 +255,11 @@ class _MakeAPostPageState extends State<MakeAPostPage> {
                   SizedBox(height: 10),
                   ElevatedButton(
                     onPressed: _submitPost,
-                    child: Text('Post', style: TextStyle(fontSize: 18)),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.blue,
                       padding: EdgeInsets.symmetric(vertical: 14),
                     ),
+                    child: Text('Post', style: TextStyle(fontSize: 18)),
                   ),
                   TextButton(
                     onPressed: () => setState(() => _selectedMedia = null),

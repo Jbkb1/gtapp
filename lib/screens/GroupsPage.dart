@@ -5,6 +5,8 @@ import 'package:social_app/screens/CreateGroupScreen.dart';
 import 'package:social_app/screens/GroupDashboard.dart';
 
 class GroupsPage extends StatefulWidget {
+  const GroupsPage({super.key});
+
   @override
   _GroupsPageState createState() => _GroupsPageState();
 }
@@ -29,7 +31,7 @@ class _GroupsPageState extends State<GroupsPage> {
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
         iconTheme: IconThemeData(color: Colors.lightBlue), // keep blue for icons if you want
         actions: [
           TextButton.icon(
@@ -149,7 +151,7 @@ class _GroupsPageState extends State<GroupsPage> {
           borderRadius: BorderRadius.circular(8),
           child: LinearProgressIndicator(
             value: progress,
-            backgroundColor: colorScheme.background.withOpacity(0.5),
+            backgroundColor: colorScheme.surface.withOpacity(0.5),
             color: Colors.lightBlue, // keep blue for progress bar
             minHeight: 8,
           ),

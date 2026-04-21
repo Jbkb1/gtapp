@@ -7,8 +7,6 @@ final ThemeData darkTheme = ThemeData(
   colorScheme: ColorScheme.dark(
     primary: Colors.lightBlue,
     secondary: Colors.lightBlue,
-    background: Colors.black,
-    onBackground: Colors.white,
     surface: Colors.grey,
     onSurface: Colors.white,
     onPrimary: Colors.black,
@@ -67,8 +65,6 @@ final ThemeData lightTheme = ThemeData(
   colorScheme: ColorScheme.light(
     primary: Colors.lightBlue,
     secondary: Colors.lightBlue,
-    background: Colors.white,
-    onBackground: Colors.black,
     surface: Colors.white,
     onSurface: Colors.black,
     onPrimary: Colors.white,

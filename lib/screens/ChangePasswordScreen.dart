@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:social_app/firebaseService.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
+  const ChangePasswordScreen({super.key});
+
   @override
   _ChangePasswordScreenState createState() => _ChangePasswordScreenState();
 }
@@ -76,7 +78,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             color: Colors.lightBlue,
           ),
         ),
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
       ),
       backgroundColor: theme.scaffoldBackgroundColor,
       body: Padding(
@@ -89,7 +91,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
               style: theme.textTheme.bodyLarge?.copyWith(
                 fontSize: 16.0,
                 fontWeight: FontWeight.bold,
-                color: colorScheme.onBackground,
+                color: colorScheme.onSurface,
               ),
             ),
             SizedBox(height: 20),
@@ -97,7 +99,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             TextField(
               controller: _currentPasswordController,
               obscureText: true,
-              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
               decoration: _inputDecoration('Current Password', Icons.lock, theme, colorScheme),
             ),
             SizedBox(height: 20),
@@ -105,7 +107,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             TextField(
               controller: _newPasswordController,
               obscureText: true,
-              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
               decoration: _inputDecoration('New Password', Icons.lock_outline, theme, colorScheme),
             ),
             SizedBox(height: 20),
@@ -113,7 +115,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             TextField(
               controller: _confirmPasswordController,
               obscureText: true,
-              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
               decoration: _inputDecoration('Confirm New Password', Icons.lock_reset, theme, colorScheme),
             ),
             SizedBox(height: 30),
@@ -123,12 +125,12 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   ? CircularProgressIndicator(color: Colors.lightBlue)
                   : ElevatedButton(
                       onPressed: _updatePassword,
-                      child: Text('Update Password', style: TextStyle(color: Colors.white)),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.lightBlue,
                         padding: EdgeInsets.symmetric(horizontal: 40, vertical: 12),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       ),
+                      child: Text('Update Password', style: TextStyle(color: Colors.white)),
                     ),
             ),
           ],
@@ -143,7 +145,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       labelStyle: TextStyle(color: Colors.lightBlue),
       prefixIcon: Icon(icon, color: Colors.lightBlue),
       filled: true,
-      fillColor: colorScheme.surfaceVariant ?? Colors.grey[900],
+      fillColor: colorScheme.surfaceContainerHighest ?? Colors.grey[900],
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(color: Colors.lightBlue),

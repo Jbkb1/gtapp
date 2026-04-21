@@ -8,6 +8,8 @@ import 'FollowersFollowing.dart';
 import 'GroupDashboard.dart';
 
 class ProfilePage extends StatefulWidget {
+  const ProfilePage({super.key});
+
   @override
   _ProfilePageState createState() => _ProfilePageState();
 }
@@ -71,7 +73,7 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
       ),
       body: Stack(
         children: [
@@ -91,7 +93,7 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
                 Text(
                   username,
                   style: theme.textTheme.titleLarge?.copyWith(
-                    color: colorScheme.onBackground,
+                    color: colorScheme.onSurface,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -293,7 +295,7 @@ Widget _buildChallengesTab(ThemeData theme, ColorScheme colorScheme) {
             title: Text(name, style: theme.textTheme.bodyLarge),
             subtitle: LinearProgressIndicator(
               value: progress,
-              backgroundColor: colorScheme.background.withOpacity(0.5),
+              backgroundColor: colorScheme.surface.withOpacity(0.5),
               color: Colors.lightBlue,
             ),
             onTap: () {

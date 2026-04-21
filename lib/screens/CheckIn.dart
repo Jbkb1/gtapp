@@ -12,7 +12,7 @@ class CheckInScreen extends StatefulWidget {
   final String? groupId;
   final String? groupName;
 
-  const CheckInScreen({
+  const CheckInScreen({super.key, 
     required this.challengeName,
     required this.challengeId,
     this.groupId,
@@ -177,12 +177,12 @@ class _CheckInScreenState extends State<CheckInScreen> {
                   SizedBox(height: 20),
                   ElevatedButton(
                     onPressed: _checkedIn || _uploadingImage ? null : _submitCheckIn,
-                    child: _uploadingImage
-                        ? CircularProgressIndicator(color: Colors.white)
-                        : Text(_checkedIn ? 'Checked In' : 'Submit Check-In'),
                     style: ElevatedButton.styleFrom(
                       minimumSize: Size(double.infinity, 48),
                     ),
+                    child: _uploadingImage
+                        ? CircularProgressIndicator(color: Colors.white)
+                        : Text(_checkedIn ? 'Checked In' : 'Submit Check-In'),
                   ),
                 ],
               ),

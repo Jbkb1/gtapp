@@ -8,7 +8,7 @@ import 'package:firebase_storage/firebase_storage.dart';
 class CreateGroupScreen extends StatefulWidget {
   final VoidCallback? onGroupCreated;
 
-  CreateGroupScreen({this.onGroupCreated});
+  const CreateGroupScreen({super.key, this.onGroupCreated});
 
   @override
   _CreateGroupScreenState createState() => _CreateGroupScreenState();
@@ -94,7 +94,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
         title: Text('Create a New Group', style: TextStyle(color: Colors.lightBlueAccent)),
         iconTheme: IconThemeData(color: Colors.lightBlueAccent),
       ),
@@ -111,7 +111,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                   onTap: _pickGroupImage,
                   child: CircleAvatar(
                     radius: 50,
-                    backgroundColor: colorScheme.surfaceVariant ?? Colors.grey[800],
+                    backgroundColor: colorScheme.surfaceContainerHighest ?? Colors.grey[800],
                     backgroundImage: groupImage != null ? FileImage(groupImage!) : null,
                     child: groupImage == null
                         ? Icon(Icons.camera_alt, size: 30, color: colorScheme.onSurface)
@@ -156,7 +156,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
   }
 
   Widget _buildLabel(String text, ThemeData theme, ColorScheme colorScheme) {
-    return Text(text, style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground, fontSize: 16));
+    return Text(text, style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface, fontSize: 16));
   }
 
   Widget _buildTextField({
@@ -172,11 +172,11 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
       decoration: InputDecoration(
         hintText: hint,
         filled: true,
-        fillColor: colorScheme.surfaceVariant ?? Colors.grey[800],
+        fillColor: colorScheme.surfaceContainerHighest ?? Colors.grey[800],
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
         hintStyle: TextStyle(color: colorScheme.onSurface.withOpacity(0.6)),
       ),
-      style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+      style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
     );
   }
 
@@ -186,14 +186,14 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
       items: ['Public', 'Private'].map((type) {
         return DropdownMenuItem<String>(
           value: type,
-          child: Text(type, style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground)),
+          child: Text(type, style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface)),
         );
       }).toList(),
       onChanged: (newValue) {
         setState(() => groupType = newValue!);
       },
-      dropdownColor: colorScheme.surfaceVariant ?? Colors.grey[900],
-      style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+      dropdownColor: colorScheme.surfaceContainerHighest ?? Colors.grey[900],
+      style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
       underline: Container(height: 1, color: Colors.lightBlueAccent),
     );
   }
@@ -202,15 +202,15 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text('Public', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground)),
+        Text('Public', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface)),
         Switch(
           value: groupType == 'Private',
           onChanged: (value) => setState(() => groupType = value ? 'Private' : 'Public'),
           activeColor: Colors.lightBlueAccent,
           inactiveThumbColor: colorScheme.onSurface.withOpacity(0.5),
-          inactiveTrackColor: colorScheme.surfaceVariant ?? Colors.grey[800],
+          inactiveTrackColor: colorScheme.surfaceContainerHighest ?? Colors.grey[800],
         ),
-        Text('Private', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground)),
+        Text('Private', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface)),
       ],
     );
   }

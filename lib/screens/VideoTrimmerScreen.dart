@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-import 'package:video_trimmer/video_trimmer.dart';
 
 /*
  class VideoTrimmerScreen extends StatefulWidget {

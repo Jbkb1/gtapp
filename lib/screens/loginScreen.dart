@@ -11,6 +11,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
   @override
   _LoginScreenState createState() => _LoginScreenState();
 }
@@ -136,13 +138,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 25.0),
                   child: TextField(
                     controller: _emailController,
-                    cursorColor: colorScheme.onBackground,
-                    style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+                    cursorColor: colorScheme.onSurface,
+                    style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
                     decoration: InputDecoration(
                       hintText: 'Email, Username, or Phone Number',
                       hintStyle: TextStyle(color: colorScheme.onSurface.withOpacity(0.6)),
                       filled: true,
-                      fillColor: colorScheme.surfaceVariant ?? Colors.lightBlue[50],
+                      fillColor: colorScheme.surfaceContainerHighest ?? Colors.lightBlue[50],
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide.none,
@@ -156,13 +158,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: TextField(
                     controller: _passwordController,
                     obscureText: true,
-                    cursorColor: colorScheme.onBackground,
-                    style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+                    cursorColor: colorScheme.onSurface,
+                    style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
                     decoration: InputDecoration(
                       hintText: 'Password',
                       hintStyle: TextStyle(color: colorScheme.onSurface.withOpacity(0.6)),
                       filled: true,
-                      fillColor: colorScheme.surfaceVariant ?? Colors.lightBlue[50],
+                      fillColor: colorScheme.surfaceContainerHighest ?? Colors.lightBlue[50],
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide.none,
@@ -183,7 +185,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             onChanged: (value) => _setRememberMe(value ?? false),
                             activeColor: Colors.blue,
                           ),
-                          Text('Remember Me', style: theme.textTheme.bodyMedium?.copyWith(color: colorScheme.onBackground)),
+                          Text('Remember Me', style: theme.textTheme.bodyMedium?.copyWith(color: colorScheme.onSurface)),
                         ],
                       ),
                       GestureDetector(
@@ -236,21 +238,21 @@ class _LoginScreenState extends State<LoginScreen> {
                       onPressed: _signInWithGoogle,
                       icon: FaIcon(FontAwesomeIcons.google),
                       iconSize: 30,
-                      color: colorScheme.onBackground,
+                      color: colorScheme.onSurface,
                     ),
                     SizedBox(width: 20),
                     IconButton(
                       onPressed: _signInWithApple,
                       icon: FaIcon(FontAwesomeIcons.apple),
                       iconSize: 30,
-                      color: colorScheme.onBackground,
+                      color: colorScheme.onSurface,
                     ),
                     SizedBox(width: 20),
                     IconButton(
                       onPressed: _signInWithLinkedIn,
                       icon: FaIcon(FontAwesomeIcons.linkedin),
                       iconSize: 30,
-                      color: colorScheme.onBackground,
+                      color: colorScheme.onSurface,
                     ),
                   ],
                 ),

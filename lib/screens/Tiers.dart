@@ -30,6 +30,8 @@ class TiersScreen extends StatelessWidget {
     },
   ];
 
+  const TiersScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -42,7 +44,7 @@ class TiersScreen extends StatelessWidget {
           'Tiers',
           style: theme.textTheme.titleLarge?.copyWith(color: Colors.lightBlue),
         ),
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
         iconTheme: IconThemeData(color: Colors.lightBlue),
       ),
       body: ListView.builder(
@@ -53,7 +55,7 @@ class TiersScreen extends StatelessWidget {
           return Container(
             margin: const EdgeInsets.only(bottom: 16.0),
             decoration: BoxDecoration(
-              color: colorScheme.surfaceVariant ?? Colors.grey[100],
+              color: colorScheme.surfaceContainerHighest ?? Colors.grey[100],
               borderRadius: BorderRadius.circular(12),
               boxShadow: [BoxShadow(color: colorScheme.shadow.withOpacity(0.08), blurRadius: 4)],
             ),
@@ -65,7 +67,7 @@ class TiersScreen extends StatelessWidget {
               title: Text(
                 tier["title"],
                 style: theme.textTheme.bodyLarge?.copyWith(
-                  color: colorScheme.onBackground,
+                  color: colorScheme.onSurface,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),

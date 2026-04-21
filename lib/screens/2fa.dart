@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:social_app/firebaseService.dart';
 
 class TwoFactorAuthScreen extends StatefulWidget {
+  const TwoFactorAuthScreen({super.key});
+
   @override
   _TwoFactorAuthScreenState createState() => _TwoFactorAuthScreenState();
 }
@@ -64,7 +66,7 @@ class _TwoFactorAuthScreenState extends State<TwoFactorAuthScreen> {
             color: Colors.lightBlue,
           ),
         ),
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
       ),
       body: _isLoading
           ? Center(child: CircularProgressIndicator(color: Colors.lightBlue))
@@ -78,7 +80,7 @@ class _TwoFactorAuthScreenState extends State<TwoFactorAuthScreen> {
                     style: theme.textTheme.bodyLarge?.copyWith(
                       fontSize: 16.0,
                       fontWeight: FontWeight.bold,
-                      color: colorScheme.onBackground,
+                      color: colorScheme.onSurface,
                     ),
                   ),
                   SizedBox(height: 20),
@@ -87,7 +89,7 @@ class _TwoFactorAuthScreenState extends State<TwoFactorAuthScreen> {
                       'Enable Two-Factor Authentication',
                       style: theme.textTheme.bodyLarge?.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: colorScheme.onBackground,
+                        color: colorScheme.onSurface,
                       ),
                     ),
                     subtitle: Text(
@@ -105,23 +107,23 @@ class _TwoFactorAuthScreenState extends State<TwoFactorAuthScreen> {
                     'Verification Methods',
                     style: theme.textTheme.bodyLarge?.copyWith(
                       fontWeight: FontWeight.bold,
-                      color: colorScheme.onBackground,
+                      color: colorScheme.onSurface,
                     ),
                   ),
                   SizedBox(height: 10),
                   ListTile(
                     leading: Icon(Icons.sms, color: Colors.blue),
-                    title: Text('SMS Verification', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground)),
+                    title: Text('SMS Verification', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface)),
                     subtitle: Text('Receive a verification code via SMS', style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurface.withOpacity(0.6))),
                   ),
                   ListTile(
                     leading: Icon(Icons.email, color: Colors.blue),
-                    title: Text('Email Verification', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground)),
+                    title: Text('Email Verification', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface)),
                     subtitle: Text('Receive a verification code via email', style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurface.withOpacity(0.6))),
                   ),
                   ListTile(
                     leading: Icon(Icons.security, color: Colors.blue),
-                    title: Text('Authenticator App', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground)),
+                    title: Text('Authenticator App', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface)),
                     subtitle: Text('Use an authenticator app (e.g., Google Authenticator)', style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurface.withOpacity(0.6))),
                   ),
                 ],

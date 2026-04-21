@@ -6,6 +6,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 class MessagesScreen extends StatelessWidget {
   final String currentUserId = FirebaseAuth.instance.currentUser!.uid;
 
+  const MessagesScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -13,7 +15,7 @@ class MessagesScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
         leading: IconButton(
           icon: Icon(Icons.arrow_back, color: Colors.lightBlue), // keep blue accent
           onPressed: () {
@@ -40,9 +42,10 @@ class MessagesScreen extends StatelessWidget {
       body: StreamBuilder<List<Map<String, dynamic>>>(
         stream: FirebaseService().getUserChats(currentUserId),
         builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting)
+          if (snapshot.connectionState == ConnectionState.waiting) {
             return Center(child: CircularProgressIndicator());
-          if (!snapshot.hasData || snapshot.data!.isEmpty)
+          }
+          if (!snapshot.hasData || snapshot.data!.isEmpty) {
             return Center(
               child: Text(
                 'No messages found',
@@ -51,6 +54,7 @@ class MessagesScreen extends StatelessWidget {
                 ),
               ),
             );
+          }
 
           final chats = snapshot.data!;
           return ListView.builder(

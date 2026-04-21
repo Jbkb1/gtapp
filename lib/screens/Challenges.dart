@@ -9,7 +9,7 @@ class ChallengeDetailScreen extends StatefulWidget {
   final String groupId;
   final String challengeId;
 
-  ChallengeDetailScreen({required this.groupId, required this.challengeId});
+  const ChallengeDetailScreen({super.key, required this.groupId, required this.challengeId});
 
   @override
   _ChallengeDetailScreenState createState() => _ChallengeDetailScreenState();

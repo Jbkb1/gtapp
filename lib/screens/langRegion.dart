@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:social_app/firebaseService.dart';
 
 class LanguageRegionScreen extends StatefulWidget {
+  const LanguageRegionScreen({super.key});
+
   @override
   _LanguageRegionScreenState createState() => _LanguageRegionScreenState();
 }
@@ -47,7 +49,7 @@ class _LanguageRegionScreenState extends State<LanguageRegionScreen> {
             color: Colors.lightBlue,
           ),
         ),
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
       ),
       backgroundColor: theme.scaffoldBackgroundColor,
       body: Padding(
@@ -60,19 +62,19 @@ class _LanguageRegionScreenState extends State<LanguageRegionScreen> {
               style: theme.textTheme.bodyLarge?.copyWith(
                 fontSize: 16.0,
                 fontWeight: FontWeight.bold,
-                color: colorScheme.onBackground,
+                color: colorScheme.onSurface,
               ),
             ),
             SizedBox(height: 10),
             DropdownButtonFormField<String>(
               value: selectedLanguage,
-              dropdownColor: colorScheme.surfaceVariant ?? Colors.grey[900],
+              dropdownColor: colorScheme.surfaceContainerHighest ?? Colors.grey[900],
               iconEnabledColor: Colors.lightBlue,
-              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
               items: languages.map((String language) {
                 return DropdownMenuItem<String>(
                   value: language,
-                  child: Text(language, style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground)),
+                  child: Text(language, style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface)),
                 );
               }).toList(),
               onChanged: (value) {
@@ -91,19 +93,19 @@ class _LanguageRegionScreenState extends State<LanguageRegionScreen> {
               style: theme.textTheme.bodyLarge?.copyWith(
                 fontSize: 16.0,
                 fontWeight: FontWeight.bold,
-                color: colorScheme.onBackground,
+                color: colorScheme.onSurface,
               ),
             ),
             SizedBox(height: 10),
             DropdownButtonFormField<String>(
               value: selectedRegion,
-              dropdownColor: colorScheme.surfaceVariant ?? Colors.grey[900],
+              dropdownColor: colorScheme.surfaceContainerHighest ?? Colors.grey[900],
               iconEnabledColor: Colors.lightBlue,
-              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
               items: regions.map((String region) {
                 return DropdownMenuItem<String>(
                   value: region,
-                  child: Text(region, style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground)),
+                  child: Text(region, style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface)),
                 );
               }).toList(),
               onChanged: (value) {
@@ -120,11 +122,11 @@ class _LanguageRegionScreenState extends State<LanguageRegionScreen> {
             Center(
               child: ElevatedButton(
                 onPressed: _savePreferences,
-                child: Text('Save Changes', style: TextStyle(color: Colors.white)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue,
                   padding: EdgeInsets.symmetric(horizontal: 40, vertical: 12),
                 ),
+                child: Text('Save Changes', style: TextStyle(color: Colors.white)),
               ),
             ),
           ],

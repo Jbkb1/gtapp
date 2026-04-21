@@ -5,7 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 class CreateChallengeScreen extends StatefulWidget {
   final String groupId;
 
-  CreateChallengeScreen({required this.groupId});
+  const CreateChallengeScreen({super.key, required this.groupId});
 
   @override
   _CreateChallengeScreenState createState() => _CreateChallengeScreenState();
@@ -80,7 +80,7 @@ class _CreateChallengeScreenState extends State<CreateChallengeScreen> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
         title: Text('Create Challenge', style: theme.textTheme.titleLarge?.copyWith(color: Colors.lightBlue)),
         iconTheme: IconThemeData(color: Colors.lightBlue),
       ),
@@ -129,12 +129,12 @@ class _CreateChallengeScreenState extends State<CreateChallengeScreen> {
         maxLines: maxLines,
         readOnly: readOnly,
         validator: (value) => value == null || value.trim().isEmpty ? 'Required' : null,
-        style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+        style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
         decoration: InputDecoration(
           labelText: label,
           labelStyle: theme.textTheme.bodyMedium?.copyWith(color: colorScheme.onSurface.withOpacity(0.7)),
           filled: true,
-          fillColor: colorScheme.surfaceVariant ?? Colors.grey[100],
+          fillColor: colorScheme.surfaceContainerHighest ?? Colors.grey[100],
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
         ),
       ),
@@ -149,17 +149,17 @@ class _CreateChallengeScreenState extends State<CreateChallengeScreen> {
         items: _durations
             .map((d) => DropdownMenuItem(
                   value: d,
-                  child: Text('$d ', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground)),
+                  child: Text('$d ', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface)),
                 ))
             .toList(),
         onChanged: (val) => setState(() => _duration = val!),
-        style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
-        dropdownColor: colorScheme.surfaceVariant ?? Colors.grey[100],
+        style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
+        dropdownColor: colorScheme.surfaceContainerHighest ?? Colors.grey[100],
         decoration: InputDecoration(
           labelText: 'Duration',
           labelStyle: theme.textTheme.bodyMedium?.copyWith(color: colorScheme.onSurface.withOpacity(0.7)),
           filled: true,
-          fillColor: colorScheme.surfaceVariant ?? Colors.grey[100],
+          fillColor: colorScheme.surfaceContainerHighest ?? Colors.grey[100],
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
         ),
       ),

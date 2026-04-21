@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class ThemeSettingsScreen extends StatelessWidget {
+  const ThemeSettingsScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -17,7 +19,7 @@ class ThemeSettingsScreen extends StatelessWidget {
             color: Colors.lightBlue,
           ),
         ),
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
         iconTheme: IconThemeData(color: Colors.lightBlue),
       ),
       backgroundColor: theme.scaffoldBackgroundColor,
@@ -31,7 +33,7 @@ class ThemeSettingsScreen extends StatelessWidget {
               style: theme.textTheme.bodyLarge?.copyWith(
                 fontSize: 16.0,
                 fontWeight: FontWeight.bold,
-                color: colorScheme.onBackground,
+                color: colorScheme.onSurface,
               ),
             ),
             SizedBox(height: 20),
@@ -39,7 +41,7 @@ class ThemeSettingsScreen extends StatelessWidget {
             // Light Theme Option
             ListTile(
               leading: Icon(Icons.wb_sunny, color: Colors.amber),
-              title: Text('Light Mode', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground)),
+              title: Text('Light Mode', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface)),
               onTap: () {
                 Provider.of<ThemeProvider>(context, listen: false).setTheme(ThemeMode.light);
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -52,7 +54,7 @@ class ThemeSettingsScreen extends StatelessWidget {
             // Dark Theme Option
             ListTile(
               leading: Icon(Icons.nightlight_round, color: Colors.deepPurple),
-              title: Text('Dark Mode', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground)),
+              title: Text('Dark Mode', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface)),
               onTap: () {
                 Provider.of<ThemeProvider>(context, listen: false).setTheme(ThemeMode.dark);
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -65,7 +67,7 @@ class ThemeSettingsScreen extends StatelessWidget {
             // System Default Theme Option
             ListTile(
               leading: Icon(Icons.brightness_auto, color: Colors.blue),
-              title: Text('Use System Default', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground)),
+              title: Text('Use System Default', style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface)),
               onTap: () {
                 Provider.of<ThemeProvider>(context, listen: false).setTheme(ThemeMode.system);
                 ScaffoldMessenger.of(context).showSnackBar(

@@ -7,6 +7,8 @@ import 'package:social_app/screens/LoginScreen.dart'; // Add this import
 import 'ManageScreen.dart';
 
 class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
   void _showSignOutDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -53,7 +55,7 @@ class SettingsScreen extends StatelessWidget {
           ),
         ),
         centerTitle: true,
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
       ),
       body: Stack(
         children: [
@@ -65,7 +67,7 @@ class SettingsScreen extends StatelessWidget {
                   'Account Management',
                   style: theme.textTheme.bodyLarge?.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: colorScheme.onBackground,
+                    color: colorScheme.onSurface,
                     fontSize: 16.0,
                   ),
                 ),
@@ -87,7 +89,7 @@ class SettingsScreen extends StatelessWidget {
                   'Privacy Settings',
                   style: theme.textTheme.bodyLarge?.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: colorScheme.onBackground,
+                    color: colorScheme.onSurface,
                     fontSize: 16.0,
                   ),
                 ),
@@ -108,7 +110,7 @@ class SettingsScreen extends StatelessWidget {
                 title: Text(
                   'Achievement Tiers',
                   style: theme.textTheme.bodyLarge?.copyWith(
-                    color: colorScheme.onBackground,
+                    color: colorScheme.onSurface,
                   ),
                 ),
                 subtitle: Text(
@@ -147,6 +149,8 @@ class SettingsScreen extends StatelessWidget {
 
 // --- Your Privacy Settings Screen remains unchanged ---
 class PrivacySettingsScreen extends StatefulWidget {
+  const PrivacySettingsScreen({super.key});
+
   @override
   _PrivacySettingsScreenState createState() => _PrivacySettingsScreenState();
 }
@@ -193,7 +197,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
         iconTheme: IconThemeData(color: Colors.lightBlue),
         title: Text(
           'Privacy Settings',
@@ -216,7 +220,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
                     'Public Account',
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
-                      color: colorScheme.onBackground,
+                      color: colorScheme.onSurface,
                     ),
                   ),
                   SizedBox(height: 10),

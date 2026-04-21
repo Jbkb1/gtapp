@@ -5,7 +5,7 @@ class FollowersFollowingScreen extends StatefulWidget {
   final String userId;
   final String type; // 'followers' or 'following'
 
-  const FollowersFollowingScreen({required this.userId, required this.type});
+  const FollowersFollowingScreen({super.key, required this.userId, required this.type});
 
   @override
   _FollowersFollowingScreenState createState() => _FollowersFollowingScreenState();

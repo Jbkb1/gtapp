@@ -13,6 +13,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'screens/GroupDashboard.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'screens/Dashboard.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -51,6 +52,8 @@ Future<void> _setupFCM() async {
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Consumer<ThemeProvider>(
@@ -77,7 +80,7 @@ class MyApp extends StatelessWidget {
               indicator: UnderlineTabIndicator(
                 borderSide: BorderSide(color: Colors.lightBlue, width: 2),
               ),
-              overlayColor: MaterialStatePropertyAll(Colors.lightBlueAccent.withOpacity(0.1)),
+              overlayColor: WidgetStatePropertyAll(Colors.lightBlueAccent.withOpacity(0.1)),
             ),
             elevatedButtonTheme: ElevatedButtonThemeData(
               style: ElevatedButton.styleFrom(
@@ -105,7 +108,7 @@ class MyApp extends StatelessWidget {
               indicator: UnderlineTabIndicator(
                 borderSide: BorderSide(color: Colors.lightBlueAccent, width: 2),
               ),
-              overlayColor: MaterialStatePropertyAll(Colors.lightBlueAccent.withOpacity(0.1)),
+              overlayColor: WidgetStatePropertyAll(Colors.lightBlueAccent.withOpacity(0.1)),
             ),
             elevatedButtonTheme: ElevatedButtonThemeData(
               style: ElevatedButton.styleFrom(

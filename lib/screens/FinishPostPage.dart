@@ -5,7 +5,7 @@ class FinishPostPage extends StatefulWidget {
   final File? mediaFile; // The image or video file selected
   final bool isVideo;    // Flag to indicate if the file is a video
 
-  FinishPostPage({required this.mediaFile, required this.isVideo});
+  const FinishPostPage({super.key, required this.mediaFile, required this.isVideo});
 
   @override
   _FinishPostPageState createState() => _FinishPostPageState();

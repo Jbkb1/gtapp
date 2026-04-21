@@ -4,6 +4,8 @@ import 'package:social_app/firebaseService.dart';
 import 'ProfilePage.dart';
 
 class EditProfilePage extends StatefulWidget {
+  const EditProfilePage({super.key});
+
   @override
   _EditProfilePageState createState() => _EditProfilePageState();
 }
@@ -102,7 +104,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text('Edit Profile', style: theme.textTheme.titleLarge?.copyWith(color: Colors.lightBlue)),
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
         iconTheme: IconThemeData(color: Colors.lightBlue),
       ),
       body: Padding(
@@ -117,7 +119,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 CircleAvatar(
                   backgroundImage: AssetImage('assets/profile_picture.png'),
                   radius: 50,
-                  backgroundColor: colorScheme.surfaceVariant ?? Colors.grey[800],
+                  backgroundColor: colorScheme.surfaceContainerHighest ?? Colors.grey[800],
                 ),
                 GestureDetector(
                   onTap: () {},
@@ -159,15 +161,15 @@ class _EditProfilePageState extends State<EditProfilePage> {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: _isLoading ? null : _saveChanges,
-                child: _isLoading
-                    ? CircularProgressIndicator(color: Colors.white)
-                    : Text('Save Changes', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.lightBlue,
                   foregroundColor: Colors.white, // <-- ensure text is white
                   padding: EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
+                child: _isLoading
+                    ? CircularProgressIndicator(color: Colors.white)
+                    : Text('Save Changes', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
               ),
             ),
           ],
@@ -186,12 +188,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
       padding: const EdgeInsets.only(bottom: 16.0),
       child: TextField(
         controller: controller,
-        style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+        style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
         decoration: InputDecoration(
           labelText: label,
           labelStyle: TextStyle(color: Colors.lightBlue),
           filled: true,
-          fillColor: colorScheme.surfaceVariant ?? Colors.grey[900],
+          fillColor: colorScheme.surfaceContainerHighest ?? Colors.grey[900],
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide.none,

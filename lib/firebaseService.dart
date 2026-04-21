@@ -301,7 +301,7 @@ Future<void> updateUserProfileImage({
 
   Future<List<Map<String, dynamic>>> fetchGroups() async {
     final snapshot = await _firestore.collection("groups").get();
-    return snapshot.docs.map((doc) => doc.data() as Map<String, dynamic>).toList();
+    return snapshot.docs.map((doc) => doc.data()).toList();
   }
 
   // ========================== POSTS ==========================
@@ -428,7 +428,7 @@ Future<void> updateUserProfileImage({
         .where('userId', isEqualTo: userId)
         .get();
 
-    return snapshot.docs.map((doc) => doc.data() as Map<String, dynamic>).toList();
+    return snapshot.docs.map((doc) => doc.data()).toList();
   }
 
   Future<void> addGoal(String description) async {
@@ -465,7 +465,7 @@ Future<void> updateUserProfileImage({
 
   Future<List<Map<String, dynamic>>> fetchTiers() async {
     final snapshot = await _firestore.collection("tiers").get();
-    return snapshot.docs.map((doc) => doc.data() as Map<String, dynamic>).toList();
+    return snapshot.docs.map((doc) => doc.data()).toList();
   }
 
   // ========================== ACCOUNT DELETION ==========================

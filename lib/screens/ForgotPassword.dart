@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:social_app/firebaseService.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
+  const ForgotPasswordScreen({super.key});
+
   @override
   _ForgotPasswordScreenState createState() => _ForgotPasswordScreenState();
 }
@@ -53,7 +55,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           'Forgot Password',
           style: theme.textTheme.titleLarge?.copyWith(color: Colors.lightBlue),
         ),
-        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.background,
+        backgroundColor: theme.appBarTheme.backgroundColor ?? colorScheme.surface,
         iconTheme: IconThemeData(color: Colors.lightBlue),
       ),
       body: Padding(
@@ -68,7 +70,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               'Reset Your Password',
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
-                color: colorScheme.onBackground,
+                color: colorScheme.onSurface,
               ),
             ),
             SizedBox(height: 10),
@@ -83,10 +85,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             TextField(
               controller: _emailController,
               keyboardType: TextInputType.emailAddress,
-              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onBackground),
+              style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurface),
               decoration: InputDecoration(
                 filled: true,
-                fillColor: colorScheme.surfaceVariant ?? Colors.grey[900],
+                fillColor: colorScheme.surfaceContainerHighest ?? Colors.grey[900],
                 labelText: 'Email',
                 labelStyle: TextStyle(color: Colors.lightBlue),
                 prefixIcon: Icon(Icons.email, color: Colors.lightBlue),
